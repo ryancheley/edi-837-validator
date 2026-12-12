@@ -192,7 +192,7 @@ ANTHROPIC_WORKSPACE_ID = os.environ.get("ANTHROPIC_WORKSPACE_ID", "")
 
 
 # Cache shared by all gunicorn workers, so django-tripwire's strikes and bans
-# apply across processes. The table is created by `createcachetable` on start.
+# apply across processes. The table is created by validator/migrations/0003.
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
