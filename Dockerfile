@@ -42,4 +42,4 @@ RUN useradd --create-home app && mkdir -p /app/media && chown -R app /app
 USER app
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn core.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py createcachetable && gunicorn core.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"]
