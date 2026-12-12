@@ -65,7 +65,6 @@ bootstrap:
 [group('django')]
 @migrate *ARGS:
     uv run python manage.py migrate {{ ARGS }}
-    uv run python manage.py createcachetable
 
 # Create new migrations from model changes
 [group('django')]
