@@ -48,10 +48,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'validator',
+    'django_tripwire',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django_tripwire.middleware.tripwire_middleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -187,6 +189,26 @@ ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-opus-4-8")
 # Required only for user-scoped keys (sk-ant-usr-…); workspace-scoped keys
 # (sk-ant-api03-…) don't need it.
 ANTHROPIC_WORKSPACE_ID = os.environ.get("ANTHROPIC_WORKSPACE_ID", "")
+
+
+# Cache shared by all gunicorn workers, so django-tripwire's strikes and bans
+# apply across processes. The table is created by `createcachetable` on start.
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'django_cache',
+    },
+}
+
+
+# django-tripwire: behind Coolify's proxy REMOTE_ADDR is the proxy, which
+# appends the real client address to X-Forwarded-For.
+def tripwire_client_ip(request):
+    forwarded = request.headers.get('X-Forwarded-For')
+    return forwarded.split(',')[-1].strip() if forwarded else request.META['REMOTE_ADDR']
+
+
+TRIPWIRE_CLIENT_IP = tripwire_client_ip
 
 
 # Email
