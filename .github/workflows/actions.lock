@@ -7,6 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/dependabot-auto-merge.yml': []
+    '.github/workflows/django-probe.yml': []
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
